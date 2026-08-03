@@ -174,11 +174,11 @@ function buildLayout() {
     sec.innerHTML =
       '<div class="section-header">' +
         '<div><div class="section-title">' + m.title + '</div>' +
-        '<div class="section-subtitle">' + m.subtitle + ' · ' + weeks.length + '주 학습 플랜</div></div>' +
+        '<div class="section-subtitle">' + m.subtitle + ' · 총 ' + weeks.length + ' chapters</div></div>' +
         (m.badge ? '<span class="section-badge" style="background:' + m.color + '">' + m.badge + '</span>' : '') +
       '</div>' +
       '<div class="stats-bar">' +
-        stat('WEEKS', weeks.length, m.color) +
+        stat('CHAPTERS', weeks.length, m.color) +
         stat('ARTICLES', nArt, m.color) +
         stat('WITH AUDIO', nAudio, m.color) +
         stat('WITH VOCAB', nVocab, m.color) +
@@ -195,10 +195,17 @@ function stat(label, val, color) {
 }
 
 // ── 파일명 ──
+// "1주차" → "Chapter 1" 로 표시. 데이터(week 값)는 그대로 두고 화면·파일명에서만 변환한다.
+// 형식이 다른 값이 들어오면 그대로 반환하므로 앞으로 데이터가 바뀌어도 안전하다.
+function weekLabel(w) {
+  const m = String(w).match(/^\s*(\d+)\s*주차\s*$/);
+  return m ? 'Chapter ' + m[1] : w;
+}
+
 function safeFileName(week, title, type) {
   const t = title.replace(/[\\/:*?"<>|]/g, '_').substring(0, 40);
   const ext = type === '음원' ? 'mp3' : type === '단어' ? 'csv' : 'txt';
-  return '[' + week + '][' + t + '][' + type + '].' + ext;
+  return '[' + weekLabel(week) + '][' + t + '][' + type + '].' + ext;
 }
 
 // ── CSV/TXT 다운로드 ──
@@ -370,7 +377,7 @@ function buildGrid(tab) {
     card.innerHTML =
       '<div class="week-header" onclick="toggleCard(this)">' +
         '<div class="week-left">' +
-          '<span class="week-num" style="background:' + color + '">' + wk.week + '</span>' +
+          '<span class="week-num" style="background:' + color + '">' + weekLabel(wk.week) + '</span>' +
           '<span class="week-issue">' + wk.issue + '</span>' +
           '<span class="week-preview">' + (wk.articles[0] ? wk.articles[0].title : '') + '</span>' +
         '</div>' +
