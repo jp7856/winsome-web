@@ -141,7 +141,7 @@ function registerTerm(t) { TERMS.push(t); }
      올리지 않으면 브라우저가 예전 파일을 계속 보여줍니다. -->
 <script src="data-2026-3.js?v=1"></script>
 <script src="data-2026-4.js?v=3"></script>
-<script src="data-2027-1.js?v=1"></script>
+<script src="data-2027-1.js?v=4"></script>
 <script>
 let MEDIA = [], DATA = {}, COLORS = {};
 
@@ -175,11 +175,11 @@ function buildLayout() {
     sec.innerHTML =
       '<div class="section-header">' +
         '<div><div class="section-title">' + m.title + '</div>' +
-        '<div class="section-subtitle">' + m.subtitle + ' · 총 ' + weeks.length + ' chapters</div></div>' +
-        (m.badge ? '<span class="section-badge" style="background:' + m.color + '">' + m.badge + '</span>' : '') +
+        '<div class="section-subtitle">' + m.subtitle + ' · 총 ' + weeks.length + ' ' + UNIT_WORD.toLowerCase() + 's</div></div>' +
+        (m.badge ? '<span class="section-badge" style="background:' + m.color + ';color:' + textOn(m.color) + '">' + m.badge + '</span>' : '') +
       '</div>' +
       '<div class="stats-bar">' +
-        stat('CHAPTERS', weeks.length, m.color) +
+        stat(UNIT_WORD.toUpperCase() + 'S', weeks.length, m.color) +
         stat('ARTICLES', nArt, m.color) +
         stat('WITH AUDIO', nAudio, m.color) +
         stat('WITH VOCAB', nVocab, m.color) +
@@ -192,15 +192,50 @@ function buildLayout() {
 
 function stat(label, val, color) {
   return '<div class="stat-chip"><div class="stat-label">' + label + '</div>' +
-         '<div class="stat-val" style="color:' + color + '">' + val + '</div></div>';
+         '<div class="stat-val" style="color:' + readable(color) + '">' + val + '</div></div>';
 }
 
 // ── 파일명 ──
-// "1주차" → "Chapter 1" 로 표시. 데이터(week 값)는 그대로 두고 화면·파일명에서만 변환한다.
+// "1주차" → "Chapter 1" / "Unit 1" 로 표시.
+// 데이터(week 값)는 그대로 두고 화면·파일명에서만 변환한다.
+// 표기 단어는 학기별로 지정할 수 있다 (학기 파일의 unitWord, 없으면 Chapter).
 // 형식이 다른 값이 들어오면 그대로 반환하므로 앞으로 데이터가 바뀌어도 안전하다.
+// ── 색 대비 보조 ──────────────────────────────────────────
+// 교재 표지색을 그대로 쓰되, 글자가 읽히도록 자동으로 맞춘다.
+//  · 색을 칠한 배지 → 배경 대비가 높은 쪽(흰/검정)으로 글자색 선택
+//  · 흰 배경 위 글자(통계 숫자) → 대비 4.5 이상이 될 때까지 어둡게
+function _lum(hex) {
+  const h = hex.replace('#', '');
+  const v = [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) / 255)
+    .map(c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+}
+
+function _ratio(a, b) {
+  const x = Math.max(_lum(a), _lum(b)), y = Math.min(_lum(a), _lum(b));
+  return (x + 0.05) / (y + 0.05);
+}
+
+function textOn(bg) {
+  return _ratio('#ffffff', bg) >= _ratio('#1a1614', bg) ? '#ffffff' : '#1a1614';
+}
+
+function readable(hex) {
+  const h = hex.replace('#', '');
+  let rgb = [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16));
+  for (let i = 0; i < 20; i++) {
+    const cur = '#' + rgb.map(c => Math.round(c).toString(16).padStart(2, '0')).join('');
+    if (_ratio(cur, '#ffffff') >= 4.5) return cur;
+    rgb = rgb.map(c => c * 0.88);
+  }
+  return '#1a1614';
+}
+
+let UNIT_WORD = 'Chapter';
+
 function weekLabel(w) {
   const m = String(w).match(/^\s*(\d+)\s*주차\s*$/);
-  return m ? 'Chapter ' + m[1] : w;
+  return m ? UNIT_WORD + ' ' + m[1] : w;
 }
 
 function safeFileName(week, title, type) {
@@ -378,7 +413,7 @@ function buildGrid(tab) {
     card.innerHTML =
       '<div class="week-header" onclick="toggleCard(this)">' +
         '<div class="week-left">' +
-          '<span class="week-num" style="background:' + color + '">' + weekLabel(wk.week) + '</span>' +
+          '<span class="week-num" style="background:' + color + ';color:' + textOn(color) + '">' + weekLabel(wk.week) + '</span>' +
           '<span class="week-issue">' + wk.issue + '</span>' +
           '<span class="week-preview">' + (wk.articles[0] ? wk.articles[0].title : '') + '</span>' +
         '</div>' +
@@ -506,6 +541,7 @@ function switchTerm(id) {
   const t = TERMS.find(function(x){ return x.id === id; });
   if (!t) return;
   stopAllAudio();
+  UNIT_WORD = t.unitWord || 'Chapter';
   MEDIA = t.media;
   DATA = t.data;
   COLORS = {};
