@@ -5197,20 +5197,20 @@ registerTerm({
   "unitWord": "Unit",
   "media": [
     {
-      "key": "netimes_weekly",
-      "tab": "NE Times(I)",
-      "title": "NE Times Weekly",
-      "subtitle": "영자신문 NE Times 주간지",
-      "badge": "1096–1099호",
-      "color": "#fb6406"
-    },
-    {
       "key": "junior_monthly",
       "tab": "Junior M(N)",
       "title": "Junior Monthly",
       "subtitle": "영자신문 Junior 월간지",
       "badge": "8~9월호",
       "color": "#1fb59d"
+    },
+    {
+      "key": "netimes_weekly",
+      "tab": "NE Times(I)",
+      "title": "NE Times Weekly",
+      "subtitle": "영자신문 NE Times 주간지",
+      "badge": "1096–1099호",
+      "color": "#fb6406"
     }
   ],
   "data": DATA_2027_1
