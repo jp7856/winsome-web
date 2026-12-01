@@ -5161,6 +5161,7 @@ const DATA_2027_1 = {
 registerTerm({
   "id": "2027-1-elem",
   "label": "2027 1학기 초등",
+  "unitWord": "Unit",
   "media": [
     {
       "key": "netimes_weekly",
@@ -5168,7 +5169,7 @@ registerTerm({
       "title": "NE Times Weekly",
       "subtitle": "영자신문 NE Times 주간지",
       "badge": "1096–1099호",
-      "color": "#b91c1c"
+      "color": "#fb6406"
     },
     {
       "key": "junior_monthly",
@@ -5176,7 +5177,7 @@ registerTerm({
       "title": "Junior Monthly",
       "subtitle": "영자신문 Junior 월간지",
       "badge": "8~9월호",
-      "color": "#15803d"
+      "color": "#fb327f"
     },
     {
       "key": "junior_weekly",
@@ -5184,7 +5185,7 @@ registerTerm({
       "title": "Junior Weekly",
       "subtitle": "영자신문 Junior 주간지",
       "badge": "151–154호",
-      "color": "#1d4ed8"
+      "color": "#ffc400"
     }
   ],
   "data": DATA_2027_1
@@ -5193,6 +5194,7 @@ registerTerm({
 registerTerm({
   "id": "2027-1-mid",
   "label": "2027 1학기 중등",
+  "unitWord": "Unit",
   "media": [
     {
       "key": "netimes_weekly",
@@ -5200,7 +5202,7 @@ registerTerm({
       "title": "NE Times Weekly",
       "subtitle": "영자신문 NE Times 주간지",
       "badge": "1096–1099호",
-      "color": "#b91c1c"
+      "color": "#fb6406"
     },
     {
       "key": "junior_monthly",
@@ -5208,7 +5210,7 @@ registerTerm({
       "title": "Junior Monthly",
       "subtitle": "영자신문 Junior 월간지",
       "badge": "8~9월호",
-      "color": "#15803d"
+      "color": "#1fb59d"
     }
   ],
   "data": DATA_2027_1
